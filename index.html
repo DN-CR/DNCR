@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="DNCR — discover everyday essentials and unique products worldwide.">
+
+<title>DNCR — Discover More</title>
+
+<style>
+
+:root{--black:#171717;--gray:#777;--light:#f5f5f2;--lime:#d9ff43}
+
+*{box-sizing:border-box}
+
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--black)}
+
+button,input{font:inherit}
+
+button{cursor:pointer}
+
+a{text-decoration:none;color:inherit}
+
+.topbar{background:#171717;color:white;text-align:center;padding:10px;font-size:11px;letter-spacing:1.5px}
+
+header{height:76px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #eee;position:sticky;top:0;background:white;z-index:10}
+
+.logo{font-size:29px;font-weight:900;letter-spacing:5px}
+
+nav{display:flex;gap:27px;font-size:12px;font-weight:bold}
+
+nav a:hover{opacity:.5}
+
+.actions{display:flex;gap:14px;align-items:center}
+
+.lang{border:1px solid #ddd;background:white;padding:10px;font-size:12px}
+
+.cartbtn{border:0;background:#171717;color:white;padding:12px 16px;font-size:12px}
+
+.hero{margin:24px 4%;min-height:440px;background:#efefeb;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+
+.hero-copy{padding:60px 10%;display:flex;flex-direction:column;justify-content:center}
+
+.eyebrow{font-size:11px;letter-spacing:3px;font-weight:bold;color:#777}
+
+.hero h1{font-size:clamp(43px,6vw,76px);line-height:.98;letter-spacing:-4px;margin:20px 0}
+
+.hero p{color:#666;line-height:1.7;max-width:380px;font-size:14px}
+
+.primary{display:inline-block;width:max-content;background:#171717;color:white;border:0;padding:16px 24px;font-size:11px;font-weight:bold;letter-spacing:1px;margin-top:20px}
+
+.hero-image{width:100%;height:100%;min-height:440px;object-fit:cover}
+
+.section{padding:60px 6%}
+
+.heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:27px}
+
+.heading h2{font-size:29px;margin:0;letter-spacing:-1px}
+
+.heading p{font-size:11px;color:#888}
+
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+
+.category{height:190px;position:relative;overflow:hidden;cursor:pointer;background:#eee}
+
+.category img{width:100%;height:100%;object-fit:cover;transition:.4s}
+
+.category:hover img{transform:scale(1.06)}
+
+.category span{position:absolute;bottom:14px;left:14px;background:white;padding:11px 13px;font-size:11px;font-weight:bold}
+
+.toolbar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:25px}
+
+.search{border:1px solid #ddd;padding:12px 15px;width:230px;max-width:100%;outline:none}
+
+.filters{display:flex;gap:7px;flex-wrap:wrap}
+
+.filter{border:1px solid #ddd;background:white;padding:10px 13px;font-size:10px}
+
+.filter.active,.filter:hover{background:#171717;color:white}
+
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+
+.product{min-width:0}
+
+.photo{position:relative;aspect-ratio:4/4.5;background:#f3f3f1;overflow:hidden}
+
+.photo img{width:100%;height:100%;object-fit:cover;transition:.4s}
+
+.product:hover .photo img{transform:scale(1.05)}
+
+.tag{position:absolute;top:12px;left:12px;background:white;padding:7px 9px;font-size:9px;font-weight:bold}
+
+.info{padding:13px 0}
+
+.info h3{font-size:13px;margin:0 0 8px}
+
+.info p{font-size:11px;color:#888;margin:0 0 9px}
+
+.price{font-size:14px;font-weight:bold}
+
+.add{width:100%;background:#171717;color:white;border:0;padding:13px;margin-top:12px;font-size:10px;letter-spacing:1px}
+
+.add:hover{background:#444}
+
+.promo{margin:15px 4% 60px;background:var(--lime);padding:50px 7%;display:flex;justify-content:space-between;align-items:center;gap:20px}
+
+.promo h2{font-size:clamp(28px,4vw,45px);margin:10px 0}
+
+.promo p{font-size:13px}
+
+footer{background:#171717;color:white;padding:50px 6% 25px}
+
+.footergrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+
+footer h3{font-size:25px;letter-spacing:4px}
+
+footer h4{font-size:12px}
+
+footer p,footer a{color:#aaa;font-size:12px;line-height:2}
+
+.copy{border-top:1px solid #444;margin-top:30px;padding-top:20px;color:#888;font-size:10px}
+
+.overlay{display:none;position:fixed;inset:0;background:#0008;z-index:30}
+
+.overlay.show{display:block}
+
+.drawer{position:absolute;right:0;top:0;height:100%;width:min(430px,100%);background:white;padding:25px;overflow:auto}
+
+.drawerhead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee}
+
+.drawerhead h2{font-size:19px}
+
+.close{border:0;background:none;font-size:27px}
+
+.cartitem{display:flex;gap:14px;padding:18px 0;border-bottom:1px solid #eee}
+
+.cartitem img{width:75px;height:80px;object-fit:cover}
+
+.cartitem h4{font-size:13px;margin:5px 0}
+
+.cartitem p{font-size:12px;color:#777}
+
+.qty{display:flex;align-items:center;gap:12px;margin-top:9px}
+
+.qty button{border:0;background:#eee;padding:5px 10px}
+
+.total{display:flex;justify-content:space-between;font-weight:bold;margin-top:25px}
+
+.checkout{width:100%;padding:16px;background:#171717;color:white;border:0;margin-top:20px;font-size:11px;font-weight:bold}
+
+.note{font-size:11px;color:#888;line-height:1.6}
+
+.empty{text-align:center;padding:35px;color:#888;grid-column:1/-1}
+
+@media(max-width:850px){
+
+nav{gap:12px}
+
+.products{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+.categories{grid-template-columns:repeat(2,1fr)}
+
+.hero{grid-template-columns:1fr}
+
+.hero-copy{padding:45px 8%}
+
+.hero-image{min-height:280px;max-height:350px}
+
+}
+
+@media(max-width:500px){
+
+header{height:65px;padding:0 4%}
+
+.logo{font-size:23px}
+
+nav{display:none}
+
+.actions{gap:7px}
+
+.lang{padding:9px 6px}
+
+.cartbtn{padding:10px}
+
+.section{padding:42px 5%}
+
+.categories{gap:9px}
+
+.category{height:145px}
+
+.products{gap:13px}
+
+.info h3{font-size:12px}
+
+.promo{margin:10px 3% 40px;padding:30px 7%;display:block}
+
+.footergrid{grid-template-columns:1fr 1fr}
+
+.footergrid>div:first-child{grid-column:1/-1}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="topbar" id="announcement"></div>
+
+<header>
+
+<a class="logo" href="#">DNCR.</a>
+
+<nav>
+
+<a href="#home" data-t="home"></a>
+
+<a href="#categories" data-t="categories"></a>
+
+<a href="#shop" data-t="shop"></a>
+
+<a href="#about" data-t="about"></a>
+
+</nav>
+
+<div class="actions">
+
+<select class="lang" id="language" aria-label="Select language">
+
+<option value="en">EN</option>
+
+<option value="ru">RU</option>
+
+<option value="ro">RO</option>
+
+<option value="cs">CS</option>
+
+</select>
+
+<button class="cartbtn" onclick="openCart()"><span data-t="bag"></span> (<span id="count">0</span>)</button>
+
+</div>
+
+</header>
+
+<section class="hero" id="home">
+
+<div class="hero-copy">
+
+<div class="eyebrow">THE DNCR COLLECTION</div>
+
+<h1 data-t="heroTitle"></h1>
+
+<p data-t="heroText"></p>
+
+<a href="#shop" class="primary" data-t="explore"></a>
+
+</div>
+
+<img class="hero-image" src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1200" alt="DNCR collection">
+
+</section>
+
+<section class="section" id="categories">
+
+<div class="heading">
+
+<h2 data-t="categoriesTitle"></h2>
+
+<p data-t="categorySubtitle"></p>
+
+</div>
+
+<div class="categories">
+
+<div class="category" onclick="filterCategory('Home')">
+
+<img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=500" alt="Home">
+
+<span data-t="homeCat"></span>
+
+</div>
+
+<div class="category" onclick="filterCategory('Tech')">
+
+<img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=500" alt="Technology">
+
+<span data-t="techCat"></span>
+
+</div>
+
+<div class="category" onclick="filterCategory('Travel')">
+
+<img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500" alt="Travel">
+
+<span data-t="travelCat"></span>
+
+</div>
+
+<div class="category" onclick="filterCategory('Lifestyle')">
+
+<img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500" alt="Lifestyle">
+
+<span data-t="lifeCat"></span>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="section" id="shop">
+
+<div class="heading">
+
+<h2 data-t="featured"></h2>
+
+<p data-t="curated"></p>
+
+</div>
+
+<div class="toolbar">
+
+<input class="search" id="search" oninput="renderProducts()" data-placeholder="searchPlaceholder">
+
+<div class="filters">
+
+<button class="filter active" onclick="setFilter('All',this)" data-t="all"></button>
+
+<button class="filter" onclick="setFilter('Home',this)" data-t="homeFilter"></button>
+
+<button class="filter" onclick="setFilter('Tech',this)" data-t="techFilter"></button>
+
+<button class="filter" onclick="setFilter('Travel',this)" data-t="travelFilter"></button>
+
+<button class="filter" onclick="setFilter('Lifestyle',this)" data-t="lifeFilter"></button>
+
+</div>
+
+</div>
+
+<div class="products" id="products"></div>
+
+</section>
+
+<section class="promo">
+
+<div>
+
+<div class="eyebrow" data-t="promoEyebrow"></div>
+
+<h2 data-t="promoTitle"></h2>
+
+<p data-t="promoText"></p>
+
+</div>
+
+<a href="#shop" class="primary" data-t="shopNow"></a>
+
+</section>
+
+<footer id="about">
+
+<div class="footergrid">
+
+<div><h3>DNCR.</h3><p data-t="footerText"></p></div>
+
+<div><h4 data-t="exploreFooter"></h4><p><a href="#home" data-t="home"></a><br><a href="#shop" data-t="shop"></a><br><a href="#categories" data-t="categories"></a></p></div>
+
+<div><h4 data-t="infoFooter"></h4><p><a href="#about" data-t="about"></a><br><a href="mailto:support@dncr.store" data-t="contact"></a><br><span data-t="shipping"></span></p></div>
+
+</div>
+
+<div class="copy">© 2026 DNCR. ALL RIGHTS RESERVED.</div>
+
+</footer>
+
+<div class="overlay" id="overlay" onclick="outsideClose(event)">
+
+<div class="drawer">
+
+<div class="drawerhead"><h2 data-t="yourBag"></h2><button class="close" onclick="closeCart()">×</button></div>
+
+<div id="cartItems"></div>
+
+<div class="total"><span data-t="subtotal"></span><span id="total">$0.00</span></div>
+
+<button class="checkout" onclick="checkout()" data-t="continue"></button>
+
+<p class="note" data-t="checkoutNote"></p>
+
+</div>
+
+</div>
+
+<script>
+
+const translations={
+
+en:{
+
+announcement:"WELCOME TO DNCR — DISCOVER SOMETHING NEW",
+
+home:"HOME",categories:"CATEGORIES",shop:"SHOP",about:"ABOUT",bag:"BAG",
+
+heroTitle:"Discover<br>More.",heroText:"Find everyday essentials, smart accessories and unique products that make life better.",
+
+explore:"EXPLORE COLLECTION →",categoriesTitle:"Shop by category",categorySubtitle:"FIND YOUR NEXT FAVORITE",
+
+homeCat:"HOME & LIVING →",techCat:"TECH ACCESSORIES →",travelCat:"TRAVEL →",lifeCat:"LIFESTYLE →",
+
+featured:"Featured products",curated:"CURATED FOR EVERYDAY LIFE",searchPlaceholder:"Search products...",
+
+all:"ALL",homeFilter:"HOME",techFilter:"TECH",travelFilter:"TRAVEL",lifeFilter:"LIFESTYLE",
+
+promoEyebrow:"A BETTER WAY TO SHOP",promoTitle:"Good finds.<br>Better everyday.",promoText:"Discover products picked for modern living.",
+
+shopNow:"SHOP NOW →",footerText:"Discover everyday essentials and unique finds. Made for a world that never stops exploring.",
+
+exploreFooter:"EXPLORE",infoFooter:"INFORMATION",contact:"Contact",shipping:"Shipping information",
+
+yourBag:"YOUR BAG",subtotal:"SUBTOTAL",continue:"CONTINUE TO CHECKOUT →",
+
+checkoutNote:"Shipping and taxes are calculated at checkout. Online payment is not connected yet.",
+
+add:"ADD TO BAG +",remove:"Remove",empty:"Your bag is empty.",noProducts:"No products found.",
+
+checkoutAlert:"Online checkout is not connected yet. Payment and supplier delivery will be added in the next stage.",
+
+best:"BESTSELLER",popular:"POPULAR",new:"NEW",trending:"TRENDING",featuredTag:"FEATURED"
+
+},
+
+ru:{
+
+announcement:"ДОБРО ПОЖАЛОВАТЬ В DNCR — ОТКРОЙТЕ ДЛЯ СЕБЯ НОВОЕ",
+
+home:"ГЛАВНАЯ",categories:"КАТЕГОРИИ",shop:"МАГАЗИН",about:"О НАС",bag:"КОРЗИНА",
+
+heroTitle:"Откройте<br>больше.",heroText:"Находите полезные товары для дома, умные аксессуары и интересные вещи для повседневной жизни.",
+
+explore:"СМОТРЕТЬ КОЛЛЕКЦИЮ →",categoriesTitle:"Покупки по категориям",categorySubtitle:"НАЙДИТЕ СВОЁ",
+
+homeCat:"ДОМ И УЮТ →",techCat:"ТЕХНИКА И АКСЕССУАРЫ →",travelCat:"ПУТЕШЕСТВИЯ →",lifeCat:"ОБРАЗ ЖИЗНИ →",
+
+featured:"Популярные товары",curated:"ТОВАРЫ НА КАЖДЫЙ ДЕНЬ",searchPlaceholder:"Поиск товаров...",
+
+all:"ВСЕ",homeFilter:"ДОМ",techFilter:"ТЕХНИКА",travelFilter:"ПУТЕШЕСТВИЯ",lifeFilter:"ОБРАЗ ЖИЗНИ",
+
+promoEyebrow:"ПОКУПКИ С УДОВОЛЬСТВИЕМ",promoTitle:"Хорошие находки.<br>Каждый день.",promoText:"Откройте товары для современной жизни.",
+
+shopNow:"К ПОКУПКАМ →",footerText:"Полезные товары и интересные находки для каждого дня. Откройте мир новых возможностей.",
+
+exploreFooter:"НАВИГАЦИЯ",infoFooter:"ИНФОРМАЦИЯ",contact:"Контакты",shipping:"Информация о доставке",
+
+yourBag:"ВАША КОРЗИНА",subtotal:"ИТОГО",continue:"ПЕРЕЙТИ К ОФОРМЛЕНИЮ →",
+
+checkoutNote:"Стоимость доставки и налоги рассчитываются при оформлении. Онлайн-оплата пока не подключена.",
+
+add:"В КОРЗИНУ +",remove:"Удалить",empty:"Ваша корзина пуста.",noProducts:"Товары не найдены.",
+
+checkoutAlert:"Онлайн-оплата пока не подключена. Подключение оплаты и поставщика будет следующим этапом.",
+
+best:"ХИТ ПРОДАЖ",popular:"ПОПУЛЯРНОЕ",new:"НОВИНКА",trending:"ТРЕНД",featuredTag:"ВЫБОР DNCR"
+
+},
+
+ro:{
+
+announcement:"BINE AȚI VENIT LA DNCR — DESCOPERIȚI CEVA NOU",
+
+home:"ACASĂ",categories:"CATEGORII",shop:"MAGAZIN",about:"DESPRE NOI",bag:"COȘ",
+
+heroTitle:"Descoperă<br>mai mult.",heroText:"Găsește produse utile, accesorii inteligente și lucruri speciale pentru viața de zi cu zi.",
+
+explore:"EXPLOREAZĂ COLECȚIA →",categoriesTitle:"Cumpără după categorie",categorySubtitle:"GĂSEȘTE CE ÎȚI PLACE",
+
+homeCat:"CASĂ ȘI CONFORT →",techCat:"ACCESORII TECH →",travelCat:"CĂLĂTORII →",lifeCat:"STIL DE VIAȚĂ →",
+
+featured:"Produse recomandate",curated:"SELECTATE PENTRU VIAȚA DE ZI CU ZI",searchPlaceholder:"Caută produse...",
+
+all:"TOATE",homeFilter:"CASĂ",techFilter:"TECH",travelFilter:"CĂLĂTORII",lifeFilter:"STIL DE VIAȚĂ",
+
+promoEyebrow:"UN MOD MAI BUN DE A CUMPĂRA",promoTitle:"Descoperiri bune.<br>Zile mai frumoase.",promoText:"Descoperă produse pentru viața modernă.",
+
+shopNow:"CUMPĂRĂ ACUM →",footerText:"Produse utile și descoperiri speciale pentru fiecare zi. Explorează lumea alături de noi.",
+
+exploreFooter:"EXPLOREAZĂ",infoFooter:"INFORMAȚII",contact:"Contact",shipping:"Informații despre livrare",
+
+yourBag:"COȘUL TĂU",subtotal:"SUBTOTAL",continue:"CONTINUĂ SPRE PLATĂ →",
+
+checkoutNote:"Livrarea și taxele sunt calculate la finalizarea comenzii. Plata online nu este încă disponibilă.",
+
+add:"ADAUGĂ ÎN COȘ +",remove:"Șterge",empty:"Coșul tău este gol.",noProducts:"Nu s-au găsit produse.",
+
+checkoutAlert:"Plata online nu este încă conectată. Vom adăuga plata și furnizorul în etapa următoare.",
+
+best:"CEL MAI VÂNDUT",popular:"POPULAR",new:"NOU",trending:"ÎN TREND",featuredTag:"RECOMANDAT"
+
+},
+
+cs:{
+
+announcement:"VÍTEJTE V DNCR — OBJEVTE NĚCO NOVÉHO",
+
+home:"DOMŮ",categories:"KATEGORIE",shop:"OBCHOD",about:"O NÁS",bag:"KOŠÍK",
+
+heroTitle:"Objevte<br>více.",heroText:"Najděte každodenní potřeby, chytré doplňky a jedinečné produkty pro lepší život.",
+
+explore:"PROZKOUMAT KOLEKCI →",categoriesTitle:"Nakupujte podle kategorií",categorySubtitle:"NAJDĚTE SVÉ OBLÍBENÉ",
+
+homeCat:"DOMOV A BYDLENÍ →",techCat:"TECH DOPLŇKY →",travelCat:"CESTOVÁNÍ →",lifeCat:"ŽIVOTNÍ STYL →",
+
+featured:"Doporučené produkty",curated:"VYBRÁNO PRO KAŽDODENNÍ ŽIVOT",searchPlaceholder:"Hledat produkty...",
+
+all:"VŠE",homeFilter:"DOMOV",techFilter:"TECH",travelFilter:"CESTOVÁNÍ",lifeFilter:"ŽIVOTNÍ STYL",
+
+promoEyebrow:"LEPŠÍ ZPŮSOB NAKUPOVÁNÍ",promoTitle:"Skvělé objevy.<br>Každý den.",promoText:"Objevte produkty pro moderní život.",
+
+shopNow:"NAKUPOVAT →",footerText:"Praktické produkty a jedinečné objevy pro každý den. Svět nových možností čeká.",
+
+exploreFooter:"PROZKOUMAT",infoFooter:"INFORMACE",contact:"Kontakt",shipping:"Informace o dopravě",
+
+yourBag:"VÁŠ KOŠÍK",subtotal:"MEZISOUČET",continue:"POKRAČOVAT K POKLADNĚ →",
+
+checkoutNote:"Doprava a daně se vypočítají při dokončení objednávky. Online platba zatím není dostupná.",
+
+add:"PŘIDAT DO KOŠÍKU +",remove:"Odstranit",empty:"Váš košík je prázdný.",noProducts:"Žádné produkty nenalezeny.",
+
+checkoutAlert:"Online platba zatím není připojena. Platbu a dodavatele přidáme v další fázi.",
+
+best:"NEJPRODÁVANĚJŠÍ",popular:"OBLÍBENÉ",new:"NOVINKA",trending:"TREND",featuredTag:"DOPORUČENO"
+
+}
+
+};
+
+const products=[
+
+{id:1,name:"Minimal Desk Organizer",category:"Home",price:14.99,tag:"best",image:"https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?w=600"},
+
+{id:2,name:"Wireless Phone Stand",category:"Tech",price:12.99,tag:"popular",image:"https://images.unsplash.com/photo-1586953208448-b95a79798f07?w=600"},
+
+{id:3,name:"Travel Essentials Bag",category:"Travel",price:19.99,tag:"new",image:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600"},
+
+{id:4,name:"Everyday Lifestyle Bag",category:"Lifestyle",price:24.99,tag:"trending",image:"https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600"},
+
+{id:5,name:"Modern Home Decor",category:"Home",price:16.99,tag:"new",image:"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=600"},
+
+{id:6,name:"Tech Accessories Set",category:"Tech",price:18.99,tag:"popular",image:"https://images.unsplash.com/photo-1498049794561-7780e7231661?w=600"},
+
+{id:7,name:"Weekend Travel Bag",category:"Travel",price:29.99,tag:"featuredTag",image:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600"},
+
+{id:8,name:"Classic Daily Accessory",category:"Lifestyle",price:21.99,tag:"new",image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600"}
+
+];
+
+let language=localStorage.getItem("dncr-language")||"en";
+
+let cart=JSON.parse(localStorage.getItem("dncr-cart")||"[]");
+
+let activeFilter="All";
+
+function t(key){return translations[language][key]||translations.en[key]||key}
+
+function setLanguage(lang){
+
+language=lang;
+
+localStorage.setItem("dncr-language",lang);
+
+document.documentElement.lang=lang;
+
+document.getElementById("language").value=lang;
+
+document.querySelectorAll("[data-t]").forEach(el=>{
+
+el.innerHTML=t(el.dataset.t);
+
+});
+
+document.querySelectorAll("[data-placeholder]").forEach(el=>{
+
+el.placeholder=t(el.dataset.placeholder);
+
+});
+
+document.getElementById("announcement").textContent=t("announcement");
+
+renderProducts();
+
+updateCart();
+
+}
+
+document.getElementById("language").addEventListener("change",e=>setLanguage(e.target.value));
+
+function setFilter(category,button){
+
+activeFilter=category;
+
+document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
+
+button.classList.add("active");
+
+renderProducts();
+
+}
+
+function filterCategory(category){
+
+activeFilter=category;
+
+document.querySelectorAll(".filter").forEach(b=>{
+
+b.classList.toggle("active",b.textContent.trim()===t(category.toLowerCase()+"Filter"));
+
+});
+
+renderProducts();
+
+document.getElementById("shop").scrollIntoView({behavior:"smooth"});
+
+}
+
+function renderProducts(){
+
+const q=document.getElementById("search").value.toLowerCase();
+
+const list=products.filter(p=>(activeFilter==="All"||p.category===activeFilter)&&p.name.toLowerCase().includes(q));
+
+document.getElementById("products").innerHTML=list.length?list.map(p=>`
+
+<article class="product">
+
+<div class="photo">
+
+<img src="${p.image}" alt="${p.name}" loading="lazy">
+
+<span class="tag">${t(p.tag)}</span>
+
+</div>
+
+<div class="info">
+
+<h3>${p.name}</h3>
+
+<p>${t(p.category.toLowerCase()+"Filter")}</p>
+
+<div class="price">$${p.price.toFixed(2)}</div>
+
+<button class="add" onclick="addToCart(${p.id})">${t("add")}</button>
+
+</div>
+
+</article>`).join(""):`<div class="empty">${t("noProducts")}</div>`;
+
+}
+
+function saveCart(){
+
+localStorage.setItem("dncr-cart",JSON.stringify(cart));
+
+updateCart();
+
+}
+
+function addToCart(id){
+
+const item=cart.find(x=>x.id===id);
+
+if(item)item.quantity++;
+
+else cart.push({id,quantity:1});
+
+saveCart();
+
+openCart();
+
+}
+
+function updateCart(){
+
+document.getElementById("count").textContent=cart.reduce((s,x)=>s+x.quantity,0);
+
+const items=cart.map(x=>({...products.find(p=>p.id===x.id),quantity:x.quantity})).filter(x=>x.id);
+
+document.getElementById("cartItems").innerHTML=items.length?items.map(p=>`
+
+<div class="cartitem">
+
+<img src="${p.image}" alt="">
+
+<div>
+
+<h4>${p.name}</h4>
+
+<p>$${p.price.toFixed(2)}</p>
+
+<div class="qty">
+
+<button onclick="changeQty(${p.id},-1)">−</button>
+
+<span>${p.quantity}</span>
+
+<button onclick="changeQty(${p.id},1)">+</button>
+
+</div>
+
+</div>
+
+</div>`).join(""):`<p class="empty">${t("empty")}</p>`;
+
+const total=items.reduce((s,p)=>s+p.price*p.quantity,0);
+
+document.getElementById("total").textContent="$"+total.toFixed(2);
+
+}
+
+function changeQty(id,amount){
+
+const item=cart.find(x=>x.id===id);
+
+if(!item)return;
+
+item.quantity+=amount;
+
+if(item.quantity<=0)cart=cart.filter(x=>x.id!==id);
+
+saveCart();
+
+}
+
+function openCart(){document.getElementById("overlay").classList.add("show")}
+
+function closeCart(){document.getElementById("overlay").classList.remove("show")}
+
+function outsideClose(e){if(e.target.id==="overlay")closeCart()}
+
+function checkout(){
+
+if(!cart.length){alert(t("empty"));return}
+
+alert(t("checkoutAlert"));
+
+}
+
+setLanguage(language);
+
+</script>
+
+</body>
+
+</html>
